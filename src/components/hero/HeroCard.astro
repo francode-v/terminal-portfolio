@@ -1,0 +1,43 @@
+---
+import LinkButton from "../ui/LinkButton.astro";
+import SocialLink from "../ui/SocialLink.astro";
+import TerminalPrompt from "../terminal/TerminalPrompt.astro";
+import { Linkedin, Github } from "../icons";
+import { profile } from "../../data/profile";
+---
+
+<div class="mx-2 flex flex-col gap-stack tracking-tight items-center text-center">
+  <TerminalPrompt class="mt-item" />
+  <h1 class="flex flex-col leading-tight">
+    <span class="text-fluid-lg font-normal text-muted">
+      Hola, soy
+    </span>
+    <span class="text-fluid-2xl font-bold">
+      {profile.name}
+    </span>
+    <span class="text-fluid-xl font-medium text-accent-2">
+      // {profile.role}
+    </span>
+  </h1>
+
+  <p class="max-w-[45ch] text-pretty text-muted">
+    {profile.bio}
+  </p>
+
+  <div class="flex gap-x-item">
+    <LinkButton command="about">Sobre mí</LinkButton>
+    <LinkButton command="contact">Contáctame</LinkButton>
+  </div>
+
+  <div class="flex gap-x-tight text-sm items-center">
+    <SocialLink href={profile.socials.linkedin.url} icon={Linkedin}>
+      {profile.socials.linkedin.label}
+    </SocialLink>
+
+    <span class="text-dim">/</span>
+
+    <SocialLink href={profile.socials.github.url} icon={Github}>
+      {profile.socials.github.label}
+    </SocialLink>
+  </div>
+</div>

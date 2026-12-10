@@ -1,0 +1,31 @@
+---
+import TerminalDots from "../icons/TerminalDots.astro";
+import TerminalTab from "./TerminalTab.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "px-4" } = Astro.props;
+const tabs = [
+  { label: "profile.json", tab: "profile" },
+  { label: "stack.yml", tab: "stack" },
+  { label: "terminal", tab: "terminal" },
+];
+---
+
+<div
+  class:list={[
+    "flex flex-wrap items-center justify-between border-b-2 border-line bg-surface-2 py-3",
+    className,
+  ]}
+>
+  <TerminalDots class="size-[clamp(11px,1.5vw,13px)]" />
+  <div class="flex flex-wrap gap-1.5 text-fluid-xs self-end">
+    {tabs.map(({ label, tab }) => (
+      <TerminalTab tab={tab} active={tab === "profile"}>
+        {label}
+      </TerminalTab>
+    ))}
+  </div>
+</div>

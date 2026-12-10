@@ -1,0 +1,23 @@
+---
+import TerminalFrameworkCard from "./TerminalFrameworkCard.astro";
+import TerminalStackCard from "./TerminalStackCard.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "mx-item mt-1 mb-item text-fluid-xs flex flex-col gap-3 text-code",
+    className,
+  ]}
+>
+  <p class="text-dim">~/franco-portfolio/stack.yml</p>
+  <p class="text-accent-3 mb-1"># Backend Principal & Framework Web</p>
+  <TerminalFrameworkCard />
+  <p class="text-accent-3"># Conocimientos</p>
+  <TerminalStackCard />
+</div>

@@ -1,0 +1,23 @@
+---
+import ProgressBar from "../ui/ProgressBar.astro";
+import { profile } from "../../data/profile";
+
+const barColors = ["bg-bar-1", "bg-bar-2"];
+const mainSkills = profile.skills;
+---
+
+<ul class="grid grid-cols-1 gap-2 tracking-tight sm:grid-cols-2">
+  {mainSkills.map((skill, index) => (
+    <li class="space-y-0.5 rounded-md border border-line bg-surface-2 p-tight">
+      <p class="flex items-center justify-between">
+        <span class="text-fluid-xs text-ink">{skill.name}</span>
+        <span class="text-fluid-xs text-dim">{skill.role}</span>
+      </p>
+      <p class="text-fluid-xs text-muted">{skill.description}</p>
+      <ProgressBar
+        progress={skill.progress}
+        colorClass={barColors[index % barColors.length]}
+      />
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,11 @@
+---
+import { profile } from "../../data/profile";
+---
+
+<ul class="flex flex-wrap gap-tight">
+  {profile.stack.knowledge.map((val) => (
+    <li class="rounded-lg border border-line bg-chip px-tight py-0.5 tracking-tighter text-fluid-xs text-muted transition-colors hover:border-line-strong hover:text-ink">
+      <p>{val}</p>
+    </li>
+  ))}
+</ul>

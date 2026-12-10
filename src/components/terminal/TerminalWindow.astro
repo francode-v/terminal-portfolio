@@ -1,0 +1,71 @@
+---
+import TerminalConsole from "./TerminalConsole.astro";
+import TerminalBar from "./TerminalBar.astro";
+import TerminalProfilePanel from "./TerminalProfilePanel.astro";
+import TerminalStackPanel from "./TerminalStackPanel.astro";
+---
+
+<div
+  id="terminal"
+  class="flex flex-col gap-1 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)]"
+>
+  <TerminalBar class="px-2" />
+  <div class="min-h-74 md:min-h-90 flex flex-col">
+    <div data-terminal-panel="profile" class="flex flex-1 flex-col">
+      <TerminalProfilePanel />
+    </div>
+    <div data-terminal-panel="stack" hidden class="flex flex-1 flex-col">
+      <TerminalStackPanel />
+    </div>
+    <div data-terminal-panel="terminal" hidden class="flex flex-1 flex-col">
+      <TerminalConsole />
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById("terminal");
+
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLElement>("[data-terminal-tab]")];
+    const panels = [
+      ...root.querySelectorAll<HTMLElement>("[data-terminal-panel]"),
+    ];
+
+    const setActive = (active: HTMLElement) => {
+      for (const tab of tabs) {
+        tab.dataset.active = String(tab === active);
+      }
+      for (const panel of panels) {
+        panel.hidden =
+          panel.dataset.terminalPanel !== active.dataset.terminalTab;
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => setActive(tab));
+    }
+
+    const openTerminalTab = () => {
+      const terminalTab = tabs.find(
+        (tab) => tab.dataset.terminalTab === "terminal",
+      );
+      if (terminalTab) setActive(terminalTab);
+    };
+
+    for (const trigger of document.querySelectorAll<HTMLElement>(
+      "[data-terminal-command]",
+    )) {
+      trigger.addEventListener("click", () => {
+        const command = trigger.dataset.terminalCommand;
+        if (!command) return;
+
+        openTerminalTab();
+        document.dispatchEvent(
+          new CustomEvent("terminal:run", { detail: command }),
+        );
+        root.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }
+</script>

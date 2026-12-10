@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<p class:list={["text-fluid-xs", className]}>
+  <span class="text-prompt-user">dev@francode-portfolio</span>
+  <span class="text-dim">:</span>
+  <span class="text-prompt-path">~/home</span>
+  <span class="text-dim">$</span>
+  <span class="text-prompt-cmd"> whoami</span>
+  <span class="animate-blink text-accent">_</span>
+</p>

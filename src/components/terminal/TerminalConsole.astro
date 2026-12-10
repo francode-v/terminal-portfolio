@@ -1,0 +1,105 @@
+﻿---
+const quickCommands = ["help", "about", "stack", "contact", "clear"];
+---
+
+<div class="flex flex-1 flex-col px-3 text-fluid-sm">
+  <div class="mb-item flex flex-wrap items-center justify-between gap-tight border-b border-line pb-1">
+    <span class="mr-1 text-dim text-fluid-xs">Comandos:</span>
+    <div>
+      {quickCommands.map((command) => (
+        <button
+          type="button"
+          data-command={command}
+          class="rounded px-1 py-0.5 text-fluid-2xs text-ink transition-colors hover:bg-hover hover:text-accent"
+        >
+          {command}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div
+    id="terminal-output"
+    class="flex-1 space-y-2.5 overflow-y-auto pr-1 text-xs leading-relaxed text-code"
+  >
+    <div class="text-muted">
+      Bienvenido a <span class="text-accent">franco-shell v1.0.0</span>. Escribe{" "}
+      <span class="text-accent-3">help</span> para ver los comandos.
+    </div>
+  </div>
+
+  <form
+    id="terminal-form"
+    class="flex items-center gap-1 border-t border-line py-2 text-fluid-sm"
+  >
+    <label for="terminal-input" class="text-prompt-user">
+      dev@franco<span class="text-dim">:~$</span>
+    </label>
+    <input
+      id="terminal-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Escribe un comando (ej. help, about, stack)..."
+      class="w-full bg-transparent text-ink caret-accent focus:outline-none text-fluid-xs"
+    />
+  </form>
+</div>
+
+<script>
+  import { commands } from "./commands.ts";
+  import { escapeHtml } from "../../lib/escape-html.ts";
+
+  const output = document.getElementById("terminal-output");
+  const form = document.getElementById(
+    "terminal-form",
+  ) as HTMLFormElement | null;
+  const input = document.getElementById(
+    "terminal-input",
+  ) as HTMLInputElement | null;
+
+  function runCommand(raw: string) {
+    if (!output) return;
+
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === "clear") {
+      output.innerHTML = "";
+      return;
+    }
+
+    const line = document.createElement("div");
+    line.innerHTML = `<span class="text-prompt-user">dev@franco</span><span class="text-dim">:~$</span> <span class="text-prompt-cmd">${escapeHtml(cmd)}</span>`;
+
+    const response = document.createElement("div");
+    response.innerHTML = commands[cmd]
+      ? commands[cmd]()
+      : `<p class="text-danger">bash: ${escapeHtml(cmd)}: comando no encontrado. Escribe <span class="text-accent-3">help</span>.</p>`;
+
+    output.append(line, response);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  document.addEventListener("terminal:run", (event) => {
+    runCommand((event as CustomEvent<string>).detail);
+  });
+
+  if (output && form && input) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      runCommand(input.value);
+      input.value = "";
+    });
+
+    document
+      .querySelectorAll<HTMLElement>("[data-command]")
+      .forEach((element) => {
+        element.addEventListener("click", () => {
+          const cmd = element.dataset.command;
+          if (cmd) runCommand(cmd);
+          input.focus();
+        });
+      });
+  }
+</script>

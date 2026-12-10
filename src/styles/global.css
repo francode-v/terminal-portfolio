@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-mono: var(--font-jetbrains-mono), monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-hover: var(--hover);
+  --color-chip: var(--chip);
+  --color-tab: var(--tab);
+
+  --color-prompt-user: var(--prompt-user);
+  --color-prompt-path: var(--prompt-path);
+  --color-prompt-cmd: var(--prompt-cmd);
+  --color-code: var(--code);
+  --color-code-punct: var(--code-punct);
+  --color-key: var(--key);
+  --color-string: var(--string);
+  --color-bool: var(--bool);
+
+  --color-dot-1: var(--dot-1);
+  --color-dot-2: var(--dot-2);
+  --color-dot-3: var(--dot-3);
+  --color-bar-track: var(--bar-track);
+  --color-bar-1: var(--bar-1);
+  --color-bar-2: var(--bar-2);
+
+  --radius-card: var(--radius);
+}
+
+:root,
+[data-theme="papel"] {
+  color-scheme: light;
+
+  --canvas: #f4f1e9;
+  --canvas-image:
+    radial-gradient(
+      1100px 560px at 100% -10%,
+      rgb(180 83 9 / 0.08),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 520px at -10% 110%,
+      rgb(29 78 216 / 0.06),
+      transparent 58%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgb(60 50 30 / 0.012) 0 1px,
+      transparent 1px 4px
+    );
+
+  --surface: #fffdf7;
+  --surface-2: #faf6ec;
+  --line: #e2dbcb;
+  --line-strong: #c9bfa8;
+  --ink: #221f19;
+  --muted: #6b6457;
+  --dim: #7d7565;
+
+  --accent: #b45309;
+  --accent-2: #1d4ed8;
+  --accent-3: #0f766e;
+  --on-accent: #fff8ef;
+  --danger: #b91c1c;
+
+  --hover: rgb(120 100 70 / 0.09);
+  --chip: rgb(120 100 70 / 0.045);
+  --tab: #fffdf7;
+
+  --prompt-user: #0f766e;
+  --prompt-path: #1d4ed8;
+  --prompt-cmd: #b45309;
+  --code: #3a352b;
+  --code-punct: #a79d8b;
+  --key: #1d4ed8;
+  --string: #0f766e;
+  --bool: #b45309;
+
+  --dot-1: #c65a45;
+  --dot-2: #c9a247;
+  --dot-3: #5b8f68;
+  --bar-track: #e8e1d2;
+  --bar-1: #b45309;
+  --bar-2: #1d4ed8;
+
+  --radius: 10px;
+  --shadow-card: 0 1px 0 #fff inset, 0 24px 48px -32px rgb(74 60 36 / 0.45);
+  --shadow-tab: 0 2px 0 rgb(60 40 20 / 0.18);
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --canvas: #070a0f;
+  --canvas-image:
+    radial-gradient(
+      900px 520px at 12% -12%,
+      rgb(52 211 153 / 0.1),
+      transparent 62%
+    ),
+    radial-gradient(
+      820px 560px at 96% -6%,
+      rgb(96 165 250 / 0.12),
+      transparent 58%
+    );
+
+  --surface: #0d1219;
+  --surface-2: #111924;
+  --line: #1d2735;
+  --line-strong: #2c3b4d;
+  --ink: #e8eef5;
+  --muted: #9aa8b8;
+  --dim: #7a8798;
+
+  --accent: #34d399;
+  --accent-2: #7dd3fc;
+  --accent-3: #fbbf24;
+  --on-accent: #04130d;
+  --danger: #fb7185;
+
+  --hover: rgb(148 163 184 / 0.12);
+  --chip: rgb(148 163 184 / 0.07);
+  --tab: rgb(148 163 184 / 0.05);
+
+  --prompt-user: #34d399;
+  --prompt-path: #7dd3fc;
+  --prompt-cmd: #fbbf24;
+  --code: #c9d6e4;
+  --code-punct: #5f6f80;
+  --key: #7dd3fc;
+  --string: #a7e8c4;
+  --bool: #fbbf24;
+
+  --dot-1: #d5604a;
+  --dot-2: #d2a74e;
+  --dot-3: #4f9a67;
+  --bar-track: #1b2533;
+  --bar-1: #34d399;
+  --bar-2: #60a5fa;
+
+  --radius: 14px;
+  --shadow-card:
+    0 28px 70px -34px #000, 0 0 0 1px rgb(255 255 255 / 0.02) inset;
+  --shadow-tab: 0 0 20px -6px rgb(52 211 153 / 0.55);
+}
+
+body {
+  background-color: var(--canvas);
+  background-image: var(--canvas-image, none);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+@theme {
+  --spacing-tight: 0.5rem;
+  --spacing-item: 0.75rem;
+  --spacing-stack: 1rem;
+  --spacing-section: 2rem;
+
+  --text-fluid-2xs: clamp(0.6rem, 0.56rem + 0.2vw, 0.7rem);
+  --text-fluid-2xs--line-height: 1.4;
+  --text-fluid-xs: clamp(0.7rem, 0.66rem + 0.22vw, 0.75rem);
+  --text-fluid-xs--line-height: 1.4;
+  --text-fluid-sm: clamp(0.75rem, 0.68rem + 0.35vw, 1rem);
+  --text-fluid-sm--line-height: 1.5;
+  --text-fluid-md: clamp(0.9rem, 0.82rem + 0.45vw, 1.2rem);
+  --text-fluid-md--line-height: 1.5;
+  --text-fluid-lg: clamp(1.1rem, 0.95rem + 0.8vw, 1.4rem);
+  --text-fluid-lg--line-height: 1.3;
+  --text-fluid-xl: clamp(1.5rem, 1.15rem + 1.75vw, 2rem);
+  --text-fluid-xl--line-height: 1.2;
+  --text-fluid-2xl: clamp(2rem, 1.4rem + 3vw, 3rem);
+  --text-fluid-2xl--line-height: 1.1;
+}
+
+@theme {
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink {
+    animation: none;
+  }
+}

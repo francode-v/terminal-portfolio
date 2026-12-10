@@ -1,0 +1,17 @@
+---
+interface Props {
+  tab: string;
+  active?: boolean;
+}
+const { tab, active = false } = Astro.props;
+const selected = active ? "true" : "false";
+---
+
+<button
+  type="button"
+  data-terminal-tab={tab}
+  data-active={selected}
+  class="rounded-lg border border-line bg-tab px-1.5 py-[.2rem] text-muted transition-colors hover:bg-hover hover:text-ink data-[active=true]:border-accent data-[active=true]:bg-accent data-[active=true]:text-on-accent data-[active=true]:shadow-[var(--shadow-tab)]"
+>
+  <slot />
+</button>

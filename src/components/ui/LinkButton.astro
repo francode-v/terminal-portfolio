@@ -1,0 +1,24 @@
+---
+interface Props {
+  href?: string;
+  command?: string;
+  class?: string;
+}
+
+const { href, command, class: className } = Astro.props;
+
+const styles = [
+  "inline-block cursor-pointer rounded-lg border border-line p-tight text-fluid-md text-ink transition-colors hover:border-accent hover:bg-hover",
+  className,
+];
+---
+
+{command && !href ? (
+  <button type="button" data-terminal-command={command} class:list={styles}>
+    <slot />
+  </button>
+) : (
+  <a href={href} class:list={styles}>
+    <slot />
+  </a>
+)}

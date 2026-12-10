@@ -1,0 +1,22 @@
+---
+import type { IconComponent } from "../../types";
+
+interface Props {
+  href: string;
+  icon: IconComponent;
+  class?: string;
+}
+
+const { href, icon: Icon, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    "flex items-center gap-1 rounded-2xl px-tight py-1 text-fluid-xs tracking-tighter text-muted transition-colors hover:bg-hover hover:text-ink",
+    className,
+  ]}
+>
+  <Icon size={24} />
+  <slot />
+</a>

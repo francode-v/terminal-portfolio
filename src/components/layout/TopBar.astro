@@ -1,0 +1,60 @@
+---
+import TerminalDots from "../icons/TerminalDots.astro";
+import Monitor from "../icons/Monitor.astro";
+---
+
+<div class="grid grid-cols-3 items-center border-b border-line">
+  <TerminalDots class="size-[clamp(14px,1.5vw,16px)]" />
+  <Monitor class="justify-self-center text-accent-2" />
+  <div class="justify-self-end flex items-center gap-tight text-sm">
+    <button
+      type="button"
+      data-theme-toggle
+      aria-label="Cambiar a tema oscuro"
+      title="Cambiar tema"
+      class="rounded-md border border-line px-tight py-0.5 text-xs text-muted transition-colors hover:bg-hover hover:text-ink"
+    >
+      <span data-theme-label>Claro</span>
+    </button>
+    <span class="text-dim" hidden>
+      ES/EN
+    </span>
+  </div>
+</div>
+
+<script>
+  import {
+    THEME_LABELS,
+    LIGHT_THEME,
+    applyTheme,
+    isTheme,
+    storeTheme,
+    toggleTheme,
+  } from "../../lib/theme";
+
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+  const label = document.querySelector<HTMLElement>("[data-theme-label]");
+
+  const sync = () => {
+    const theme = isTheme(root.dataset.theme) ? root.dataset.theme : LIGHT_THEME;
+
+    if (label) label.textContent = THEME_LABELS[theme];
+    toggle?.setAttribute(
+      "aria-label",
+      `Cambiar a tema ${THEME_LABELS[toggleTheme(theme)]}`,
+    );
+  };
+
+  toggle?.addEventListener("click", () => {
+    const next = toggleTheme(root.dataset.theme);
+
+    applyTheme(next);
+    storeTheme(next);
+    sync();
+  });
+
+  sync();
+</script>

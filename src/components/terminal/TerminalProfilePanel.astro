@@ -1,0 +1,60 @@
+---
+import { profile } from "../../data/profile";
+import { escapeHtml } from "../../lib/escape-html";
+
+interface Props {
+  class?: string;
+}
+
+const me = {
+  name: profile.name,
+  role: profile.role,
+  education: profile.education,
+  focus: [...profile.focus],
+  coreStack: [...profile.stack.main],
+  openToWork: profile.openToWork,
+};
+
+const indent = (depth: number) => "  ".repeat(depth);
+
+const highlight = (value: unknown, depth = 0): string => {
+  if (typeof value === "string") {
+    return `<span class="text-string">"${escapeHtml(value)}"</span>`;
+  }
+
+  if (typeof value === "boolean" || typeof value === "number") {
+    return `<span class="text-bool">${value}</span>`;
+  }
+
+  if (Array.isArray(value)) {
+    if (value.length === 0) {
+      return `<span class="text-code-punct">[]</span>`;
+    }
+
+    const items = value
+      .map((item) => `${indent(depth + 1)}${highlight(item, depth + 1)}`)
+      .join(`<span class="text-code-punct">,</span>\n`);
+
+    return `<span class="text-code-punct">[</span>\n${items}\n${indent(depth)}<span class="text-code-punct">]</span>`;
+  }
+
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value).map(
+      ([key, entry]) =>
+        `${indent(depth + 1)}<span class="text-key">"${escapeHtml(key)}"</span><span class="text-code-punct">:</span> ${highlight(entry, depth + 1)}`,
+    );
+
+    return `<span class="text-code-punct">{</span>\n${entries.join(`<span class="text-code-punct">,</span>\n`)}\n${indent(depth)}<span class="text-code-punct">}</span>`;
+  }
+
+  return `<span class="text-bool">${String(value)}</span>`;
+};
+
+const highlighted = highlight(me);
+const { class: className } = Astro.props;
+---
+
+<div class:list={["m-1 text-fluid-xs px-tight", className]}>
+  <p class="mb-1 text-dim">~/franco-portfolio/profile.json</p>
+  <pre class="overflow-x-auto text-code leading-relaxed"><Fragment set:html={highlighted} /></pre>
+</div>

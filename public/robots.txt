@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://francode-v-portfolio.pages.dev/sitemap.xml

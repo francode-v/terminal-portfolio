@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class="flex items-center gap-[6px]" aria-hidden="true">
+  <span class:list={["block rounded-full bg-dot-1", className]}></span>
+  <span class:list={["block rounded-full bg-dot-2", className]}></span>
+  <span class:list={["block rounded-full bg-dot-3", className]}></span>
+</div>
